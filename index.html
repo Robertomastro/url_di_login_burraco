@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apri Burraco</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #1B5EA5; color: #fff;
+           display: flex; flex-direction: column; align-items: center;
+           justify-content: center; height: 100vh; margin: 0; padding: 20px;
+           box-sizing: border-box; text-align: center; }
+    .card { background: #fff; color: #333; border-radius: 16px; padding: 32px;
+            max-width: 360px; width: 100%; box-shadow: 0 4px 20px rgba(0,0,0,.3); }
+    h2 { color: #1B5EA5; margin-top: 0; }
+    .btn { display: block; background: #1B5EA5; color: #fff; padding: 16px;
+           border-radius: 10px; text-decoration: none; font-size: 18px;
+           font-weight: bold; margin-top: 20px; }
+    .email { font-size: 13px; color: #666; margin-top: 8px; word-break: break-all; }
+    .hint { font-size: 12px; color: #999; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>&#9824; Burraco</h2>
+    <p>Apertura dell'app in corso&hellip;</p>
+    <p id="email" class="email"></p>
+    <a id="apri" class="btn">Apri app Burraco</a>
+    <p class="hint">Se l'app non si apre da sola, tocca il pulsante.<br>
+       Non hai l'app? Installala e riprova.</p>
+  </div>
+  <script>
+    var p = new URLSearchParams(location.search);
+    var server = p.get('server') || '';
+    var email  = p.get('email')  || '';
+    var locale = p.get('locale') || '';
+    var dl = 'burraco://connect?server=' + encodeURIComponent(server);
+    if (email) dl += '&email=' + encodeURIComponent(email);
+    if (locale) dl += '&locale=' + encodeURIComponent(locale);
+    document.getElementById('apri').href = dl;
+    if (email) document.getElementById('email').textContent = '👤 ' + email;
+    // Tenta l'apertura automatica dell'app
+    window.location.href = dl;
+  </script>
+</body>
+</html>
